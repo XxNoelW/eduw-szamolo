@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Számológép · EDUW Számoló</title>
+<meta name="description" content="EDUW Számoló: tudományos számológép, mértékegység-átváltó és valutaváltó. Magyar felület, követés nélkül.">
+<meta name="theme-color" content="#f2f0ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+(function () {
+  try {
+    var theme = localStorage.getItem("eduw-szamolo-theme");
+    if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+    if (localStorage.getItem("eduw-szamolo-lang") === "en") document.documentElement.lang = "en";
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Ugrás a tartalomra</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="#szamologep" data-i18n-aria="logo_label" aria-label="EDUW Számoló">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01"/><path d="M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
+      <span class="brand-text"><span class="brand-kicker">EDUW</span><span class="brand-name">Számoló</span></span>
+    </a>
+    <div class="header-tools">
+      <div class="seg lang" role="group" data-i18n-aria="lang_label" aria-label="Nyelv">
+        <button type="button" id="lang-hu" data-lang="hu" aria-pressed="true">HU</button>
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="btn btn-secondary icon-btn" id="theme-btn" aria-label="Sötét mód" aria-pressed="false">
+        <svg id="icon-moon" class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg id="icon-sun" class="icon" aria-hidden="true" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <noscript><p class="notice noscript-note">A Számolóhoz JavaScript kell, külső követőkód nélkül. This page needs JavaScript and loads no trackers.</p></noscript>
+  <div class="page-head">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">EDUW · mindennapi eszköz</div>
+      <h1 data-i18n="title">Számoló</h1>
+      <p class="sub" data-i18n="subtitle">Tudományos számológép, mértékegység- és valutaváltó. A böngészőben fut, követés nélkül.</p>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" id="tablist" data-i18n-aria="tablist" aria-label="Eszközök">
+    <button type="button" role="tab" id="tab-szamologep" data-tab="szamologep" aria-controls="panel-szamologep" aria-selected="true">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+      <span class="tab-short" data-i18n="tab_calc_short">Számoló</span>
+      <span class="tab-long" data-i18n="tab_calc">Számológép</span>
+    </button>
+    <button type="button" role="tab" id="tab-mertek" data-tab="mertek" aria-controls="panel-mertek" aria-selected="false" tabindex="-1">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg>
+      <span class="tab-short" data-i18n="tab_units_short">Mérték</span>
+      <span class="tab-long" data-i18n="tab_units">Mértékegység</span>
+    </button>
+    <button type="button" role="tab" id="tab-valuta" data-tab="valuta" aria-controls="panel-valuta" aria-selected="false" tabindex="-1">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>
+      <span class="tab-short" data-i18n="tab_fx_short">Valuta</span>
+      <span class="tab-long" data-i18n="tab_fx">Valutaváltó</span>
+    </button>
+  </div>
+
+  <section class="panel stack" role="tabpanel" id="panel-szamologep" data-tab="szamologep" aria-labelledby="tab-szamologep">
+    <div class="calc-layout">
+      <div class="stack">
+        <div>
+          <h2 class="panel-title" data-i18n="h_calc">Tudományos számológép</h2>
+          <p class="lede" id="expr-hint" data-i18n="expr_hint">A vessző és a pont is tizedesjel. Enter számol, Esc töröl.</p>
+        </div>
+        <div class="calc-screen" id="calc-screen">
+          <div class="screen-top">
+            <span id="mem-flag" class="flag" hidden>M</span>
+            <span id="angle-flag" class="flag">DEG</span>
+          </div>
+          <label class="sr-only" for="expr" data-i18n="expr_label">Kifejezés</label>
+          <input id="expr" class="expr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="500" placeholder="sin(90)" aria-describedby="expr-hint">
+          <div id="calc-result" class="calc-result display num" aria-hidden="true">0</div>
+          <p id="calc-error" class="calc-error" hidden></p>
+          <button type="button" class="screen-copy" id="calc-copy" data-i18n-aria="copy" aria-label="Másolás">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <div id="calc-keys">
+          <div class="calc-toolbar">
+            <div class="seg" id="angle-group" role="group" data-i18n-aria="angle_label" aria-label="Szög">
+              <button type="button" data-angle="deg" aria-pressed="true">DEG</button>
+              <button type="button" data-angle="rad" aria-pressed="false">RAD</button>
+            </div>
+            <div class="mem" role="group" data-i18n-aria="mem_label" aria-label="Memória">
+              <button type="button" class="btn btn-secondary" data-act="mc" data-i18n-aria="mc_aria" aria-label="Memória törlése">MC</button>
+              <button type="button" class="btn btn-secondary" data-act="mr" data-i18n-aria="mr_aria" aria-label="Memória előhívása">MR</button>
+              <button type="button" class="btn btn-secondary" data-act="madd" data-i18n-aria="madd_aria" aria-label="Hozzáadás a memóriához">M+</button>
+              <button type="button" class="btn btn-secondary" data-act="msub" data-i18n-aria="msub_aria" aria-label="Kivonás a memóriából">M−</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="second-btn" data-act="second" data-i18n-aria="second_aria" aria-pressed="false" aria-label="Második funkciók">2nd</button>
+          </div>
+          <div class="util-row">
+            <button type="button" class="key muted" data-insert="^2" data-i18n-aria="key_sq" aria-label="Négyzet">x²</button>
+            <button type="button" class="key muted" data-insert="^(-1)" data-i18n-aria="key_inv" aria-label="Reciprok">1/x</button>
+            <button type="button" class="key muted" data-insert="%" data-i18n-aria="key_pct" aria-label="Százalék">%</button>
+            <button type="button" class="key muted" data-act="clear" data-i18n-aria="key_clear" aria-label="Törlés">C</button>
+          </div>
+          <div class="keypad" id="keypad">
+            <button type="button" class="key fn" data-insert="sin(" data-insert2="asin(" data-label="sin" data-label2="asin" data-i18n-aria="key_sin" data-aria2="key_asin" aria-label="Színusz"><span class="key-alt">asin</span><span class="key-face">sin</span></button>
+            <button type="button" class="key fn" data-insert="cos(" data-insert2="acos(" data-label="cos" data-label2="acos" data-i18n-aria="key_cos" data-aria2="key_acos" aria-label="Koszinusz"><span class="key-alt">acos</span><span class="key-face">cos</span></button>
+            <button type="button" class="key fn" data-insert="tan(" data-insert2="atan(" data-label="tan" data-label2="atan" data-i18n-aria="key_tan" data-aria2="key_atan" aria-label="Tangens"><span class="key-alt">atan</span><span class="key-face">tan</span></button>
+            <button type="button" class="key fn" data-insert="ln(" data-insert2="exp(" data-label="ln" data-label2="exp" data-i18n-aria="key_ln" data-aria2="key_exp" aria-label="Természetes logaritmus"><span class="key-alt">exp</span><span class="key-face">ln</span></button>
+            <button type="button" class="key fn" data-insert="log(" data-insert2="10^" data-label="log" data-label2="10^" data-i18n-aria="key_log" data-aria2="key_10" aria-label="Tízes logaritmus"><span class="key-alt">10^</span><span class="key-face">log</span></button>
+            <button type="button" class="key fn" data-insert="π" data-i18n-aria="key_pi" aria-label="Pí"><span class="key-face">π</span></button>
+            <button type="button" class="key fn" data-insert="e" data-i18n-aria="key_e" aria-label="Euler-féle szám"><span class="key-face">e</span></button>
+            <button type="button" class="key" data-insert="(" data-i18n-aria="key_open" aria-label="Nyitó zárójel">(</button>
+            <button type="button" class="key" data-insert=")" data-i18n-aria="key_close" aria-label="Záró zárójel">)</button>
+            <button type="button" class="key fn" data-insert="√" data-insert2="∛" data-label="√" data-label2="∛" data-i18n-aria="key_sqrt" data-aria2="key_cbrt" aria-label="Négyzetgyök"><span class="key-alt">∛</span><span class="key-face">√</span></button>
+            <button type="button" class="key" data-insert="7">7</button>
+            <button type="button" class="key" data-insert="8">8</button>
+            <button type="button" class="key" data-insert="9">9</button>
+            <button type="button" class="key op" data-insert="÷" data-i18n-aria="key_div" aria-label="Osztás">÷</button>
+            <button type="button" class="key muted" data-act="back" data-i18n-aria="key_back" aria-label="Egy karakter törlése"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.482l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6M18 9l-6 6"/></svg></button>
+            <button type="button" class="key" data-insert="4">4</button>
+            <button type="button" class="key" data-insert="5">5</button>
+            <button type="button" class="key" data-insert="6">6</button>
+            <button type="button" class="key op" data-insert="×" data-i18n-aria="key_mul" aria-label="Szorzás">×</button>
+            <button type="button" class="key op" data-insert="^" data-i18n-aria="key_pow" aria-label="Hatvány">xʸ</button>
+            <button type="button" class="key" data-insert="1">1</button>
+            <button type="button" class="key" data-insert="2">2</button>
+            <button type="button" class="key" data-insert="3">3</button>
+            <button type="button" class="key op" data-insert="−" data-i18n-aria="key_sub" aria-label="Kivonás">−</button>
+            <button type="button" class="key op" data-insert="!" data-i18n-aria="key_fact" aria-label="Faktoriális">n!</button>
+            <button type="button" class="key" data-act="sign" data-i18n-aria="key_sign" aria-label="Előjelváltás">±</button>
+            <button type="button" class="key" data-insert="0">0</button>
+            <button type="button" class="key" data-insert="." data-i18n-aria="key_dot" aria-label="Tizedesjel">.</button>
+            <button type="button" class="key op" data-insert="+" data-i18n-aria="key_add" aria-label="Összeadás">+</button>
+            <button type="button" class="key eq" data-act="eq" data-i18n-aria="key_eq" aria-label="Egyenlő">=</button>
+          </div>
+        </div>
+      </div>
+      <section class="card card-pad history-card" aria-labelledby="hist-title">
+        <div class="card-head">
+          <h2 class="card-title" id="hist-title" data-i18n="hist_title">Előzmények</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="hist-clear" data-i18n="hist_clear">Törlés</button>
+        </div>
+        <p class="hint" id="history-empty" data-i18n="hist_empty">Még nincs számítás. Az egyenlőségjel menti az eredményt.</p>
+        <ol class="history" id="history"></ol>
+      </section>
+    </div>
+  </section>
+
+  <section class="panel stack" role="tabpanel" id="panel-mertek" data-tab="mertek" aria-labelledby="tab-mertek" hidden>
+    <div>
+      <h2 class="panel-title" data-i18n="h_units">Mértékegység-átváltó</h2>
+    </div>
+    <div class="cat-row" id="unit-cats" role="radiogroup" data-i18n-aria="cat_label" aria-label="Kategória">
+      <button type="button" class="choice" role="radio" data-cat="length" aria-checked="false" tabindex="-1" data-i18n="cat_length">Hossz</button>
+      <button type="button" class="choice" role="radio" data-cat="mass" aria-checked="false" tabindex="-1" data-i18n="cat_mass">Tömeg</button>
+      <button type="button" class="choice" role="radio" data-cat="temperature" aria-checked="true" data-i18n="cat_temperature">Hőmérséklet</button>
+      <button type="button" class="choice" role="radio" data-cat="area" aria-checked="false" tabindex="-1" data-i18n="cat_area">Terület</button>
+      <button type="button" class="choice" role="radio" data-cat="volume" aria-checked="false" tabindex="-1" data-i18n="cat_volume">Térfogat</button>
+      <button type="button" class="choice" role="radio" data-cat="speed" aria-checked="false" tabindex="-1" data-i18n="cat_speed">Sebesség</button>
+      <button type="button" class="choice" role="radio" data-cat="time" aria-checked="false" tabindex="-1" data-i18n="cat_time">Idő</button>
+      <button type="button" class="choice" role="radio" data-cat="data" aria-checked="false" tabindex="-1" data-i18n="cat_data">Adat</button>
+    </div>
+    <div class="card card-pad stack">
+      <div class="field">
+        <label for="unit-amount" data-i18n="amount_label">Mennyiség</label>
+        <input id="unit-amount" class="input num" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100">
+      </div>
+      <div class="convert-pair">
+        <div class="field">
+          <label for="unit-from" data-i18n="from_label">Erről</label>
+          <select id="unit-from" class="select"></select>
+        </div>
+        <button type="button" class="btn btn-secondary icon-btn swap" id="unit-swap" data-i18n-aria="swap" aria-label="Csere">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+        </button>
+        <div class="field">
+          <label for="unit-to" data-i18n="to_label">Erre</label>
+          <select id="unit-to" class="select"></select>
+        </div>
+      </div>
+    </div>
+    <div class="card stat hero result-card" id="unit-hero" aria-live="polite" aria-atomic="true">
+      <div class="k"><span data-i18n="result">Eredmény</span></div>
+      <div class="v num" id="unit-result">—</div>
+      <div class="d" id="unit-detail"></div>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="unit-copy"><span data-i18n="copy">Másolás</span></button>
+    </div>
+    <p class="hint" id="unit-hint"></p>
+  </section>
+
+  <section class="panel stack" role="tabpanel" id="panel-valuta" data-tab="valuta" aria-labelledby="tab-valuta" hidden>
+    <div>
+      <h2 class="panel-title" data-i18n="h_fx">Valutaváltó</h2>
+      <p class="lede" data-i18n="fx_src">Az árfolyam az Európai Központi Bank referenciaára (Frankfurter). Nem banki vételi vagy eladási ár.</p>
+    </div>
+    <div class="notice" id="fx-offline" hidden>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span id="fx-offline-text"></span>
+    </div>
+    <div class="card card-pad stack">
+      <div class="field">
+        <label for="fx-amount" data-i18n="amount_label">Összeg</label>
+        <input id="fx-amount" class="input num" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1">
+      </div>
+      <div class="convert-pair">
+        <div class="field">
+          <label for="fx-from" data-i18n="from_label">Erről</label>
+          <select id="fx-from" class="select"></select>
+        </div>
+        <button type="button" class="btn btn-secondary icon-btn swap" id="fx-swap" data-i18n-aria="swap" aria-label="Csere">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+        </button>
+        <div class="field">
+          <label for="fx-to" data-i18n="to_label">Erre</label>
+          <select id="fx-to" class="select"></select>
+        </div>
+      </div>
+    </div>
+    <div class="card stat hero result-card" id="fx-hero" aria-live="polite" aria-atomic="true">
+      <div class="k"><span data-i18n="result">Eredmény</span></div>
+      <div class="v num" id="fx-result">—</div>
+      <div class="d" id="fx-detail"></div>
+    </div>
+    <div class="fx-meta-row">
+      <p class="hint" id="fx-meta">Árfolyam betöltése…</p>
+      <button type="button" class="btn btn-secondary btn-sm" id="fx-refresh">
+        <svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        <span data-i18n="fx_refresh">Frissítés</span>
+      </button>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="fx-copy"><span data-i18n="copy">Másolás</span></button>
+    </div>
+    <p class="fx-links">
+      <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB</a>
+      <a href="https://frankfurter.dev">Frankfurter</a>
+    </p>
+  </section>
+
+  <footer class="footer-note">
+    <p data-i18n="footer">Nincs követés, nincs fiók. Minden számítás a böngésződben fut. Az EDUW (Everyday Use Website) gyűjtemény része.</p>
+  </footer>
+</main>
+<div id="calc-live" class="sr-only" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
