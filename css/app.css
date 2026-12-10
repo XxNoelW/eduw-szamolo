@@ -171,3 +171,10 @@
   .keypad{gap:6px}
   .key{min-height:48px;font-size:.95rem}
 }
+
+/* EDUW Account (header) */
+.eduw-account{display:flex;align-items:center;gap:8px;min-width:0}
+.eduw-who{font-size:var(--fd-text-sm);font-weight:600;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eduw-tier{font-size:11px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--fd-accent);color:var(--fd-on-accent);margin-left:4px}
+.eduw-note{font-size:12px;color:var(--fd-danger,#c2372c)}
+@media (max-width:520px){.eduw-who{display:none}}
