@@ -31,6 +31,7 @@
       <span class="brand-text"><span class="brand-kicker">EDUW</span><span class="brand-name">Számoló</span></span>
     </a>
     <div class="header-tools">
+      <div class="eduw-account" id="eduw-account"></div>
       <div class="seg lang" role="group" data-i18n-aria="lang_label" aria-label="Nyelv">
         <button type="button" id="lang-hu" data-lang="hu" aria-pressed="true">HU</button>
         <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
@@ -254,5 +255,21 @@
 </main>
 <div id="calc-live" class="sr-only" role="status" aria-live="polite"></div>
 <script type="module" src="js/app.js"></script>
+<script src="js/eduw-account.js"></script>
+<script>
+  // EDUW Account: one login for every EDUW site.
+  (function () {
+    var L = {
+      hu: { signin: "Belépés EDUW", signout: "Kilépés", failed: "Az EDUW-belépés nem sikerült." },
+      en: { signin: "Sign in with EDUW", signout: "Log out", failed: "EDUW sign-in didn't work." }
+    };
+    var w = EduwAccount.mount(document.getElementById("eduw-account"), {
+      client: "szamolo",
+      buttonClass: "btn btn-secondary",
+      labels: function () { return L[document.documentElement.lang === "en" ? "en" : "hu"]; }
+    });
+    new MutationObserver(w.refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  })();
+</script>
 </body>
 </html>
