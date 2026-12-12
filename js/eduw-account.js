@@ -102,7 +102,7 @@
       if (b.getAttribute("data-eduw") === "in") {
         acc.start().catch(function () { note = opts.labels().failed; b.disabled = false; draw(); });
       } else {
-        acc.logout().then(function () { who = null; note = ""; draw(); });
+        acc.logout().then(function () { who = null; note = ""; draw(); if (opts.onUser) opts.onUser(null); });
       }
     });
     // Back with the browser's Back button: make the button usable again.
@@ -111,7 +111,7 @@
     acc.finish().then(function (ok) {
       if (ok === false) note = opts.labels().failed;
       return acc.me();
-    }).then(function (data) { who = data; draw(); });
+    }).then(function (data) { who = data; draw(); if (opts.onUser) opts.onUser(data); });
     return { refresh: draw };
   }
 
