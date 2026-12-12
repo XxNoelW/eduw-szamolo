@@ -22,7 +22,7 @@
 })();
 </script>
 </head>
-<body>
+<body class="max-locked">
 <a class="skip" href="#main" data-i18n="skip">Ugrás a tartalomra</a>
 <header class="site-header">
   <div class="bar">
@@ -44,6 +44,12 @@
   </div>
 </header>
 <main class="wrap" id="main">
+  <section id="max-gate" class="card max-gate" aria-live="polite">
+    <p class="eyebrow">EDUW Max</p>
+    <h1 id="gate-title">Egy pillanat…</h1>
+    <p id="gate-body" class="muted">Ellenőrizzük az EDUW-tagságodat.</p>
+    <p id="gate-actions" class="gate-actions"></p>
+  </section>
   <noscript><p class="notice noscript-note">A Számolóhoz JavaScript kell, külső követőkód nélkül. This page needs JavaScript and loads no trackers.</p></noscript>
   <div class="page-head">
     <div>
@@ -263,12 +269,51 @@
       hu: { signin: "Belépés EDUW", signout: "Kilépés", failed: "Az EDUW-belépés nem sikerült." },
       en: { signin: "Sign in with EDUW", signout: "Log out", failed: "EDUW sign-in didn't work." }
     };
+    // EDUW Számoló is for EDUW Max and Ultra members.
+    var UPGRADE = "https://eduw.knoel99-morcik.workers.dev/account/upgrade";
+    var G = {
+      hu: {
+        wait: ["Egy pillanat…", "Ellenőrizzük az EDUW-tagságodat."],
+        out: ["Az EDUW Számoló a Max-tagoké", "A számológép, a mértékegység-átváltó és a valutaváltó az EDUW Max és Ultra tagság része. Lépj be EDUW-fiókkal."],
+        nomax: ["Az EDUW Számoló a Max-tagoké", "A számológép, a mértékegység-átváltó és a valutaváltó az EDUW Max és Ultra tagság része. Válts Max-ra ugyanazzal az e-maillel."],
+        signin: "Belépés EDUW-fiókkal", upgrade: "EDUW Max megtekintése"
+      },
+      en: {
+        wait: ["One moment…", "Checking your EDUW membership."],
+        out: ["EDUW Számoló is for Max members", "The calculator, unit converter and currency converter come with EDUW Max and Ultra. Sign in with your EDUW Account."],
+        nomax: ["EDUW Számoló is for Max members", "The calculator, unit converter and currency converter come with EDUW Max and Ultra. Upgrade to Max with the same email."],
+        signin: "Sign in with EDUW", upgrade: "See EDUW Max"
+      }
+    };
+    var state = "wait";
+    function gate() {
+      var g = G[document.documentElement.lang === "en" ? "en" : "hu"];
+      document.body.classList.toggle("max-locked", state !== "ok");
+      if (state === "ok") return;
+      var text = g[state];
+      document.getElementById("gate-title").textContent = text[0];
+      document.getElementById("gate-body").textContent = text[1];
+      var actions = document.getElementById("gate-actions");
+      actions.textContent = "";
+      if (state === "out") {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn btn-primary"; b.textContent = g.signin;
+        b.addEventListener("click", function () { var top = document.querySelector('[data-eduw="in"]'); if (top) top.click(); });
+        actions.appendChild(b);
+      } else if (state === "nomax") {
+        var a = document.createElement("a");
+        a.className = "btn btn-primary"; a.href = UPGRADE; a.textContent = g.upgrade;
+        actions.appendChild(a);
+      }
+    }
+    gate();
     var w = EduwAccount.mount(document.getElementById("eduw-account"), {
       client: "szamolo",
       buttonClass: "btn btn-secondary",
-      labels: function () { return L[document.documentElement.lang === "en" ? "en" : "hu"]; }
+      labels: function () { return L[document.documentElement.lang === "en" ? "en" : "hu"]; },
+      onUser: function (who) { state = who ? (who.membership && who.membership.max ? "ok" : "nomax") : "out"; gate(); }
     });
-    new MutationObserver(w.refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { w.refresh(); gate(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   })();
 </script>
 </body>

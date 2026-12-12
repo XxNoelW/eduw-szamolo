@@ -320,3 +320,10 @@ dialog.modal::backdrop{background:var(--fd-overlay);backdrop-filter:blur(2px)}
 }
 .logo-mark svg{stroke:var(--fd-on-accent)}
 .seg-type span{display:inline-flex;align-items:center;gap:8px}
+
+/* EDUW Max gate: the tools show only for EDUW Max and Ultra members. */
+body.max-locked main > :not(#max-gate):not(noscript) { display: none !important; }
+body:not(.max-locked) #max-gate { display: none; }
+.max-gate { max-width: 560px; margin: 48px auto; padding: 28px; text-align: center; }
+.max-gate h1 { margin: 6px 0 10px; }
+.gate-actions { margin-top: 18px; display: flex; justify-content: center; }
